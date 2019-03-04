@@ -1,5 +1,3 @@
-## What are Websockets?
-
 The Websockets Protocol is a way for clients and servers to exchange `Messages` over TCP in a known, common way. It is essentially a thin standard above raw TCP communication.
 
 A typical Websockets communication consists of 2 `Endpoints`, a `Client` and a `Server`. Before Endpoints can communicate they must perform an `handshake` and negotiate over the protocol's `Version`, the usage of `Sub-Protocols` and more. The `handshake` is an important step in the communication, but will not be covered here as it is very low-level. You can read more about the proccess [here](https://tools.ietf.org/html/rfc6455#page-6).
@@ -15,7 +13,7 @@ This section should help you understand the basics of `Websockets` and hopefully
 
 *Note: This section only refers to version 13 of the protocol as described in [RFC-6455](https://tools.ietf.org/html/rfc6455).*
 
-### Messages and Frames
+## Messages and Frames
 
 A Websockets `Message` is composed of `Frames` where a `Frame` is a single transaction between the 2 connected endpoints. Every `Frame` has a `Header` and a `Payload`.
 
@@ -23,7 +21,7 @@ Every `Frame` has a type associated with it represented as a 4-bit `opcode`. A f
 
 A `Frame` may also have a `payload` (body). The `payload` field for a standard `Data Frame` can be up to `2^64` bytes long.
 
-### Control Frames
+## Control Frames
 
 `Control Frames` are always composed of a single `Frame` and have a type associated with them. `Control Frames` are used to communicate state about the connection, to check the other's endpoint availability or close the connection.
 
@@ -31,7 +29,7 @@ A `Frame` may also have a `payload` (body). The `payload` field for a standard `
 
 The standard `Control Frame` types are: `Ping`, `Pong` and `Close`.
 
-#### Close
+### Close
 
 The `Close` frame contains an opcode of `0x8` and may include a `payload` that indicates the reason for closing the connection.
 
@@ -39,7 +37,7 @@ The closing-side must not send any more messages after sending a `Close` frame. 
 
 `Close` can be sent for several reasons: internal error, protocol error, or a user-initiated close (to name a few).
 
-#### Ping & Pong
+### Ping & Pong
 
 The `Ping` frame contains an opcode of `0x9` and may include a `payload`.
 
@@ -49,7 +47,7 @@ The `Pong` frame contains an opcode of `0xA` and according to the specification,
 
 A `Ping` frame may serve either as a keepalive or as a means to verify that the remote endpoint is still responsive.
 
-### Data Frames and Messages
+## Data Frames and Messages
 
 A data frame is either of type `Text` (`opcode: 0x1`) or `Binary` (`opcode: 0x2`). The `payload` field for a standard `Data Frame` can be up to `2^64` bytes long.
 
@@ -61,10 +59,10 @@ By default, the user will only handle `Messages` and should not care about `Frag
 
 `Data Frames` in general have no default action associated with them (unlike `Control Frames`), and are completly at the Application's level.
 
-#### Text
+### Text
 
 `Text` data-frameswill have the `opcode` field set to `0x1` and the `payload` field will contain only data encoded as UTF-8.
 
-#### Binary
+### Binary
 
 `Binary` data-frames will have the `opcode` field set to `0x2` and the `payload` field will contain arbitrary binary data whose interpretation is solely up to the application layer.
