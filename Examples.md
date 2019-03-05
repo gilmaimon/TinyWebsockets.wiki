@@ -2,7 +2,9 @@ This section shows some basic examples for server and client code using the libr
 
 ### Client
 
-Example of basic `WebsocketsClient` usage:
+Example of basic `WebsocketsClient` usage. 
+
+This program will connect to a local websockets server running on port 8080. After connecting to the server, the client will send "Hi Server!" and will wait for messages and events in response.
 
 ```c++
 #include <tiny_websockets/client.hpp>
@@ -37,7 +39,9 @@ int main() {
 
 ### Server
 
-Example of basic `WebsocketsServer` usage:
+Example of basic `WebsocketsServer` usage.
+
+This program will start a basic echo server on port 8080. It will wait for clients, accept the connection and wait for a message from them. Once a message is received, the server will send an echo response. So if the client sent an "Hello World" the server will respond with "Echo: Hello World". After that, the server will close the connection and will wait for the next client. 
 
 ```c++
 #include <tiny_websockets/server.hpp>
