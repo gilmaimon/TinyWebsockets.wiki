@@ -1,1 +1,1 @@
-Written by [Gil Maimon](https://github.com/gilmaimon)
+Written by [Gil Maimon](https://github.com/gilmaimon) @ 2019
