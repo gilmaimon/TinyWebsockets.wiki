@@ -66,3 +66,8 @@ By default, the user will only handle `Messages` and should not care about `Frag
 ### Binary
 
 `Binary` data-frames will have the `opcode` field set to `0x2` and the `payload` field will contain arbitrary binary data whose interpretation is solely up to the application layer.
+
+## Whats Next?
+If you want to know more about The Websockets Protocol, you can read the official [RFC-6455](https://tools.ietf.org/html/rfc6455). I also recommend this Article: [Writing WebSocket Servers](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API/Writing_WebSocket_servers).
+
+**Next:** [**Getting Started**](Getting-Started)

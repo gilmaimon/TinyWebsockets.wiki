@@ -3,9 +3,11 @@
   
 [What Are Websockets](What-Are-Websockets)   
   
-[Getting Started](Getting-Started)  	   
+[Getting Started](Getting-Started)  
 
-## Documentation
+[Examples](Examples)  	   
+
+## API Reference
 [Message](Message)  
   
 [Client](Client) 

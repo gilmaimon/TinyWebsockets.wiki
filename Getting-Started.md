@@ -40,3 +40,10 @@ Then, add the library to the executable by adding:
 ```cmake
 target_link_libraries (my_executable tiny_websockets_lib)
 ```
+
+## Whats Next?
+Now that you got the library working on your machine, you can start playing with the demos and seeing the library in action. 
+
+The next sections will provide you with code samples and API Reference for the core classes.
+
+**Next:** [**Examples**](Examples)  
