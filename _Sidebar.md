@@ -7,7 +7,7 @@
 
 [Examples](Examples)  	   
 
-## API Reference
+## [API Reference](API-Reference)
 [Message](Message)  
   
 [Client](Client) 
