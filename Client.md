@@ -14,11 +14,26 @@ To include `WebsocketsClient`:
 
 
 #### Table Of Contents
+1. [Testing The Connection](#Testing-The-Connection)
 1. [Connecting to a Server](#Connecting-to-a-Server)
 1. [Sending Messages](#Sending-Messages)
 1. [Sending Pings and Pongs](#Sending-Pings-and-Pongs)
 1. [Receiving Messages and Events - Callbacks](#Receiving-Messages-and-Events---Callbacks)
 1. [Receiving Messages and Events - Blocking](#Receiving-Messages-and-Events---Blocking)
+1. [Streaming - Sending Fragmented Messages](#Streaming---Sending-Fragmented-Messages)
+1. [Handling Fragmented Messages](#Handling-Fragmented-Messages)
+1. [Examples](#Examples)
+
+***
+
+### Testing The Connection
+
+You can check if the client is connected (and whether the connection is still open) using:
+```c++
+bool available();
+```
+
+If `client.available()` returns *true*, the client is connected and ready to send and recv messages.
 
 ***
 
@@ -37,7 +52,7 @@ A boolean value that indicates if the connection was successfull.
 **true:** connection was successfull  
 **false:** connection failed 
 
-##### Examples
+##### Example
 ```c++
 // First Form
 client.connect("http://server.mydomain.org:8080/echo");
@@ -70,7 +85,7 @@ A boolean value that indicates if message was successfully sent.
 **true:** successfully sent  
 **false:** failed to send 
 
-##### Examples
+##### Example
 ```c++
 client.send("Hello Server");
 client.sendBinary(buff, 64);
@@ -92,7 +107,7 @@ A boolean value that indicates if the ping/pong was successfully sent.
 **true:** successfully sent  
 **false:** failed to send 
 
-##### Examples
+##### Example
 ```c++
 client.ping();
 client.pong();
@@ -121,7 +136,7 @@ The **onMessage** callback will be called every time a message will be received.
 
 The **onEvent** callback will be called every time a control frame will be received or when an event happens internally (for example the user closing the socket). In order for the client to proccess new frames the users must call `poll()`.
 
-##### Examples
+##### Example
 ```c++
 // setup messages callback
 client.onMessage([](WebsocketsClient& client, WebsocketsMessage msg) {
@@ -165,7 +180,10 @@ WebsocketsMessage readBlocking();
 ```
 
 `readBlocking` will return the first message **or event** received. `readBlocking` can also return `Ping`, `Pong` and `Close` messages.
-##### Examples
+
+**Note:** in case of socket errors, readBlocking will return with no actual messages. You will need to test that `msg.isEmpty()` is *false* to make sure the message returned is not a default (error) value.
+
+##### Example
 ```c++
 // wait for a message and print it
 auto msg = client.readBlocking();
@@ -178,18 +196,108 @@ if(msg.isText()) {
 
 ***
 
+### Streaming - Sending Fragmented Messages
+
+`WebsocketsClient` provides a simple interface for streaming messages (sending a fragmented message). For streaming, use the following methods:
+
+```c++
+// to start streaming text/binary
+bool stream(std::string data = "");
+bool streamBinary(std::string data = "");
+
+// to end the stream
+bool end(std::string data = "");
+```
+
+For streaming:
+1. call `stream` or `streamBinary` (you don't have to add a payload).
+1. call `send` or `sendBinary` for every chunk you want to send.
+1. call `end` once you are done streaming the message.
+
+Every message will be sent independently as a continuation frame. 
+##### Example
+
+```c++
+client.stream();
+client.send("This");
+client.send("Message");
+client.send("Will Be");
+client.send("Fragmented!");
+client.end();
+```
+
+***
+
+### Handling Fragmented Messages
+
+By default, when a `WebsocketsClient` gets fragmented messages it waits for all the parts before dispatching any callback or returning from `readBlocking`.
+
+If you want to, you can choose to be updated for each continuation frame that arrives to the client. You can do that by setting the `FragmentsPolicy`.
+
+```c++
+enum FragmentsPolicy {
+  FragmentsPolicy_Aggregate,
+  FragmentsPolicy_Notify
+};
+
+void setFragmentsPolicy(FragmentsPolicy newPolicy);
+FragmentsPolicy getFragmentsPolicy();
+```
+
+* `FragmentsPolicy_Aggregate` - is the default policy, it will wait for complete messages before dispatching callbacks and returning from `readBlocking`. That way, the messages the user handles are always complete.
+
+* `FragmentsPolicy_Notify` - setting the policy to `Notify` will make the client notify the user (via callbacks and `readBlocking`) for every fragment that arrives. **It is the user's responsibility to collect the messages and handle them as a complete message**.
+
 ## Examples
 
-### Basic Usage
+### Interactive demo using websocket.org
 ```c++
-// This function checks if a message is a text message with 
-// the content "Hello World" 
-bool isHelloWorld(websockets::WebsocketsMessage& msg) {
-  if(msg.isText()) {
-    return msg.data() == "Hello World";
-  } else {
-    return false;
+/*
+Interactive and basic Websockets Client that connect to a public echo server
+
+After running this demo, there will be a websockets client connected
+to `echo.websocket.org` and every message the user will enter will be 
+sent to the server. Incoming messages will be printed once the user 
+enters an input (or an empty line, just an Enter)
+Enter "exit" to close the connection and end the program.
+
+The code:
+  1. Sets up a client connection
+  2. Reads an input from the user
+    2-1. If the user didnt enter an empty line, the client sends the message to the server
+    2-2. If the user enters "exit", the program closes the connection
+  3. Polls for incoming messages and events.
+*/
+
+#include <tiny_websockets/client.hpp>
+#include <tiny_websockets/server.hpp>
+#include <iostream>
+
+using namespace websockets;
+
+int main() {
+  WebsocketsClient client;
+  client.connect("ws://echo.websocket.org/");
+
+  client.onMessage([&](WebsocketsClient&, WebsocketsMessage message){
+    std::cout << "Got Data: " << message.data() << std::endl;
+  });
+
+  WSString line;
+  while(client.available()) {
+    std::cout << "Enter input: ";
+    std::getline(std::cin, line);
+
+    if(line != "") {
+      if(line == "exit") client.close();
+      else {
+        client.poll();
+        client.send(line);
+      }
+    }
+    client.poll();
   }
+  std::cout << "Exited Gracefully" << std::endl;
 }
 ```
 
