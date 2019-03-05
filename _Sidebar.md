@@ -1,11 +1,11 @@
-### Introduction
+## Introduction
 [Home](Home)  
   
 [What Are Websockets](What-Are-Websockets)   
   
 [Getting Started](Getting-Started)  	   
 
-### Documentation
+## Documentation
 [Message](Message)  
   
 [Client](Client) 
