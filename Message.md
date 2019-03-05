@@ -4,6 +4,13 @@ Websockets communication is made of `Messages` constructed and transmitted as `F
 
 ## WebsocketsMessage
 
+#### Table Of Contents
+1. [Payload](#Payload)
+1. [Types](#Types)
+1. [Fragmented Messages](#Fragmented-Messages)
+1. [Validation](#Validation)
+1. [Examples](#Examples)
+
 ### Payload
 
 To acccess the message's data, use:
