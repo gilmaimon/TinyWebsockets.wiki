@@ -12,6 +12,16 @@ To include `WebsocketsClient`:
 #include <tiny_websockets/client.hpp>
 ```
 
+`WebsocketsClient` constructor takes an abstract `network::TcpClient` but it is created by default according to the platform you compile on.
+
+So, in order to create a `WebsocketsClient` instance just use the deafult constructor:
+```c++
+websockets::WebsocketsClient client;
+
+// use client
+// ...
+```
+
 
 #### Table Of Contents
 1. [Managing The Connection](#Managing-The-Connection)
