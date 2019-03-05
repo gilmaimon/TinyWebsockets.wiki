@@ -14,7 +14,7 @@ To include `WebsocketsClient`:
 
 
 #### Table Of Contents
-1. [Testing The Connection](#Testing-The-Connection)
+1. [Managing The Connection](#Managing-The-Connection)
 1. [Connecting to a Server](#Connecting-to-a-Server)
 1. [Sending Messages](#Sending-Messages)
 1. [Sending Pings and Pongs](#Sending-Pings-and-Pongs)
@@ -26,7 +26,7 @@ To include `WebsocketsClient`:
 
 ***
 
-### Testing The Connection
+### Managing The Connection
 
 You can check if the client is connected (and whether the connection is still open) using:
 ```c++
@@ -34,6 +34,13 @@ bool available();
 ```
 
 If `client.available()` returns *true*, the client is connected and ready to send and recv messages.
+
+In order to close the connection, call `close`.
+```c++
+void close();
+```
+
+After closing the connection, sending and trying to receive messages will always fail.
 
 ***
 
