@@ -17,8 +17,8 @@ To include `WebsocketsClient`:
 1. [Connecting to a Server](Connecting-to-a-Server)
 1. [Sending Messages](Sending-Messages)
 1. [Sending Pings and Pongs](Sending-Pings-and-Pongs)
-1. [Receiving Messages and Events - Callbacks](Receiving-Messages-and-Events--Callbacks)
-1. [Receiving Messages and Events - Blocking](Receiving-Messages-and-Events--Blocking)
+1. [Receiving Messages and Events - Callbacks](Receiving-Messages-and-Events---Callbacks)
+1. [Receiving Messages and Events - Blocking](Receiving-Messages-and-Events---Blocking)
 
 ***
 
