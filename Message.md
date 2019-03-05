@@ -14,6 +14,8 @@ std::string data() const;
 
 A message may have no payload or a binary content in it's data field. 
 
+***
+
 ### Types
 Websockets Messages have types indicated by the `opcode` they were sent with. 
 
@@ -33,6 +35,8 @@ bool isPong() const;
 bool isClose() const;
 ```
 
+***
+
 ### Fragmented Messages
 
 In Websockets, a message can be fragmented to smaller individual `Frames`. In *TinyWebsockets* such partial messages (or frames) are also served as WebsocketsMessage object.
@@ -44,6 +48,8 @@ bool isContinuation() const;
 ```
 
 **Note:**: By default, `TinyWebsockets` will aggregate partial messages for you and only notify you when the message is complete. Because of that, there is no need to check if a message is a continuation if you didn't enable any features for fragmented messages. 
+
+***
 
 ### Validation
 
