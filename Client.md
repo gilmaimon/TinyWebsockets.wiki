@@ -139,14 +139,18 @@ Message can be received either using a blocking or non-blocking interface.
 
 ```c++
 // Messages Callback
-typedef std::function<void(WebsocketsClient&, WebsocketsMessage)> MessageCallback;
-// Messages Listener
 void onMessage(MessageCallback callback);
 
-// Events Callback
-typedef std::function<void(WebsocketsClient&, WebsocketsEvent, std::string)> EventCallback;
+// Acceptable signatures:
+typedef std::function<void(WebsocketsClient&, WebsocketsMessage)> MessageCallback; // Complete Form
+typedef std::function<void(WebsocketsMessage)> MessageCallback; // Short Form
+
 // Events Listener
 void onEvent(EventCallback callback);
+
+// Acceptable signatures:
+typedef std::function<void(WebsocketsClient&, WebsocketsEvent, std::string)> EventCallback; // Complete Form
+typedef std::function<void(WebsocketsEvent, std::string)> EventCallback; // Short Form
 ```
 
 The **onMessage** callback will be called every time a message will be received. In order for the client to proccess new messages the users must call `poll()`.
