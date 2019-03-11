@@ -32,6 +32,7 @@ websockets::WebsocketsClient client;
 1. [Receiving Messages and Events - Blocking](#Receiving-Messages-and-Events---Blocking)
 1. [Streaming - Sending Fragmented Messages](#Streaming---Sending-Fragmented-Messages)
 1. [Handling Fragmented Messages](#Handling-Fragmented-Messages)
+1. [Close Reason Codes](#Close-Reason-Codes)
 1. [Examples](#Examples)
 
 ***
@@ -47,8 +48,10 @@ If `client.available()` returns *true*, the client is connected and ready to sen
 
 In order to close the connection, call `close`.
 ```c++
-void close();
+void close(CloseReason reason = CloseReason_NormalClosure);
 ```
+
+The `reason` parameter is optional. It indicates the reason for closing the connection. Read here more about [Close Reason Codes](#Close-Reason-Codes).
 
 After closing the connection, sending and trying to receive messages will always fail.
 
@@ -264,6 +267,49 @@ FragmentsPolicy getFragmentsPolicy();
 * `FragmentsPolicy_Aggregate` - is the default policy, it will wait for complete messages before dispatching callbacks and returning from `readBlocking`. That way, the messages the user handles are always complete.
 
 * `FragmentsPolicy_Notify` - setting the policy to `Notify` will make the client notify the user (via callbacks and `readBlocking`) for every fragment that arrives. **It is the user's responsibility to collect the messages and handle them as a complete message**.
+
+***
+
+### Close Reason Codes
+
+The `reason` parameter is optional. It indicates the reason for closing the connection. Closure reasons are described in the [RFC](https://tools.ietf.org/html/rfc6455#section-7.4). By default the close reason is `Normal Closure`.
+
+When a `WebsocketsClient` is destructed without a call to `close()` the close reason will be `CloseReason_GoingAway`.
+
+The possible close reasons are:
+```c++
+enum CloseReason {
+  CloseReason_None                =       -1,
+  CloseReason_NormalClosure       =       1000,
+  CloseReason_GoingAway           =       1001,
+  CloseReason_ProtocolError       =       1002,
+  CloseReason_UnsupportedData     =       1003,
+  CloseReason_NoStatusRcvd        =       1005,
+  CloseReason_AbnormalClosure     =       1006,
+  CloseReason_InvalidPayloadData  =       1007,
+  CloseReason_PolicyViolation     =       1008,
+  CloseReason_MessageTooBig       =       1009,
+  CloseReason_InternalServerError =       1011,
+};
+```
+
+#### Example
+
+For example, lets say in our application we only wants to accept text messages (no binary data). The following code can be used:
+
+```c++
+client.onMessage([&](WebsocketsMessage message) {
+  if(message.isBinary()) {
+    client.close(CloseReason_UnsupportedData);
+    return;
+  }
+
+  // Handle message
+});
+
+// Handle client and call client.poll()
+```
+
 
 ## Examples
 
