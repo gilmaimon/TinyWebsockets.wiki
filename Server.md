@@ -165,7 +165,7 @@ int main() {
 }
 ```
 
-### Advanced Echo Server (can handly multiple clients at the same time)
+### Advanced Echo Server (can handle multiple clients at the same time)
 
 ```c++
 /*
