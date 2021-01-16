@@ -280,7 +280,7 @@ The `reason` parameter is optional. It indicates the reason for closing the conn
 
 When a `WebsocketsClient` is destructed without a call to `close()` the close reason will be `CloseReason_GoingAway`.
 
-If a client is already closed (either by you or by the server), you can check the close reason by calling `getCloseReason()`.
+If a client is already closed (either by you or by the server), you can check the close reason by calling `client.getCloseReason()`.
 
 The possible close reasons are:
 ```c++
